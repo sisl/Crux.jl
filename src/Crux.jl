@@ -15,7 +15,6 @@ module Crux
     using Zygote
     import Zygote: ignore_derivatives, Zeros
     using Flux.Optimise: train!
-    using CUDA
     using LinearAlgebra
     using ValueHistories
     using Plots

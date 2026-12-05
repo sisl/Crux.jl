@@ -63,6 +63,11 @@ To install the package, run:
 ] add Crux
 ```
 
+To run on a GPU, also install and load [CUDA.jl](https://github.com/JuliaGPU/CUDA.jl):
+```julia
+using CUDA, Crux
+```
+
 ## Usage
 
 ### Basic Example (Pure Julia)

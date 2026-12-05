@@ -74,19 +74,14 @@ end
 
 function ExperienceBuffer(S::T1, A::T2, capacity::Int, extras::Array{Symbol}=Symbol[]; device=cpu, 
                           prioritized=false, priority_params::NamedTuple=(;), R=Float32, D=Bool, W=Float32) where {T1 <: AbstractSpace, T2 <: AbstractSpace}
-    Atype = device == gpu ? CuArray : Array
-    data = mdp_data(S, A, capacity, extras, ArrayType=Atype, R=R, D=D, W=W)
-    ExperienceBuffer(data, elements=0, prioritized=prioritized, priority_params=priority_params)
+    data = mdp_data(S, A, capacity, extras, R=R, D=D, W=W)
+    b = ExperienceBuffer(data, elements=0, prioritized=prioritized, priority_params=priority_params)
+    device == gpu ? gpu(b) : b
 end
 
 function buffer_like(b::ExperienceBuffer; capacity=capacity(b), device=device(b))
     data = Dict(k=>device(Array{eltype(v)}(undef, size(v)[1:end-1]..., capacity)) for (k,v) in b.data)
     ExperienceBuffer(data, 0, 1, Int[], isprioritized(b) ? PriorityParams(capacity, b.priority_params) : nothing, 0)
-end
-
-function Flux.gpu(b::ExperienceBuffer)
-    data = Dict{Symbol, CuArray}(k => v |> gpu for (k,v) in b.data)
-    ExperienceBuffer(data, b.elements, b.next_ind, b.indices, b.priority_params, b.total_count)
 end
 
 function Flux.cpu(b::ExperienceBuffer)
@@ -186,8 +181,6 @@ capacity(b::Union{Dict{Symbol, T}, ExperienceBuffer}) where {T <: AbstractArray}
 
 isprioritized(b::ExperienceBuffer) = !isnothing(b.priority_params)
 
-device(b::ExperienceBuffer{CuArray}) = gpu
-device(b::Dict{Symbol, CuArray}) = gpu
 device(b::ExperienceBuffer{Array}) = cpu
 device(b::Dict{Symbol, Array}) = cpu
 

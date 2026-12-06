@@ -3,7 +3,6 @@ using Test
 using POMDPModels
 using Flux
 using LinearAlgebra
-using CUDA
 using Distributions
 
 # bslice

@@ -1,12 +1,13 @@
-using Test, CUDA, Crux
+using Test, Crux
 
-## Only run CUDA tests if it seems to be working properly
-USE_CUDA = false
-try
-	cu(zeros(Float32, 10, 10))
-	USE_CUDA = true
+## Only run CUDA tests if requested
+USE_CUDA = get(ENV, "CRUX_TEST_CUDA", "false") == "true"
+if USE_CUDA
+	using Pkg
+	Pkg.add(name = "CUDA", version = "5.11")
+	using CUDA
 	CUDA.allowscalar(false)
-catch end
+end
 
 ## Run functionality tests
 @testset "README example" begin

@@ -5,7 +5,6 @@ using POMDPs
 using Random
 using Statistics
 using Distributions
-using CUDA
 
 ## Deep copy of gpu policies
 π1 = ContinuousNetwork(Chain(Dense(5, 5, relu))) |> gpu

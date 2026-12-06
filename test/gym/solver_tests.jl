@@ -3,10 +3,10 @@ ENV["PYTHON"] = ""
 using Pkg
 Pkg.build("PyCall")
 
-# Now install gymnasium and pygame via Conda
+# Now install gymnasium via Conda. pygame is only needed for rendering,
+# which these tests don't do, and it has no build for Python 3.14 yet.
 using Conda
 Conda.add("gymnasium")
-Conda.add("pygame")
 
 using POMDPs
 using POMDPGym

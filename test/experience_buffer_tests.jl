@@ -1,6 +1,5 @@
 using Crux
 using Test
-using CUDA
 using Flux
 using Random
 

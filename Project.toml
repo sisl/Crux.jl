@@ -1,7 +1,7 @@
 name = "Crux"
 uuid = "e51cc422-768a-4345-bb8e-2246287ae729"
 authors = ["Anthony Corso <anthonycorso92@gmail.com>"]
-version = "0.1.4"
+version = "0.2.0"
 
 [deps]
 ColorSchemes = "35d6a980-a343-548e-a6ea-1d62b119f2f4"
@@ -38,7 +38,7 @@ Distributions = "0.25"
 Flux = "0.14"
 Images = "0.25, 0.26"
 POMDPModels = "0.4"
-POMDPTools = "0.1"
+POMDPTools = "0.1, 1"
 POMDPs = "0.9, 1.0"
 Parameters = "0.12"
 Plots = "1"
